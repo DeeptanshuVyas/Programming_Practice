@@ -50,8 +50,17 @@ op = []
 # nums[j] = -1
 # sum = nums[i]+nums[j]
 
+# for i in range(len(nums)):
+#     for j in range(i+1,len(nums)):
+#         if (nums[i]+nums[j]) == t:
+#             op.append((nums[i],nums[j]))
+# print(op)
+print('=====')
+seen = set()
+
 for i in range(len(nums)):
-    for j in range(i+1,len(nums)):
-        if (nums[i]+nums[j]) == t:
-            op.append((nums[i],nums[j]))
-print(op)
+    if t-nums[i] in seen:
+        op.append((t-nums[i],nums[i]))
+    seen.add(nums[i])
+    
+print(op) 
